@@ -40,3 +40,41 @@
 
 Gene stripping no longer needs its own test, because the gene expression test now also scores whether a cell keeps its own transcripts (@sec-coexpr).
 
+== The Talk2Data atlas <app-atlas>
+
+The reference is Talk2Data's single-cell atlas (v6): 298,675,113 cells summed into 30,307,134 metacells across 42,438 genes.
+
+*Cohort filter.* The MERSCOPE, CosMx, and Xenium Lung datasets use the lung cohort, while Xenium Breast uses the breast cohort.
+
+*Profiles.* For each gene and each cell type, over the cohort's cells:
+- *detection*: the share of the cells that have the gene.
+- *mean*: each metacell is CP10k-normalised, then their values are averaged on a linear scale, weighted by each metacell's number of cells.
+
+*Broad types.* Each is a set of Cell Ontology terms with their descendants (@tab-atlas-types). Tumour and normal epithelial cells form one type, because studies do not separate them consistently.
+
+#set par(justify: false)
+#figure(
+  table(
+    columns: (auto, auto, auto, auto),
+    align: (left, left, right, right),
+    table.header([*Broad type*], [*Cell Ontology terms*], [*Lung*], [*Breast*]),
+    [Epithelial], [epithelial cell, neoplastic cell], [494,159], [883,649],
+    [Fibroblast], [fibroblast], [120,336], [301,876],
+    [Endothelial], [endothelial cell], [69,794], [136,659],
+    [Smooth muscle/pericyte], [smooth muscle cell, pericyte], [8,525], [29,137],
+    [T/NK], [T cell, natural killer cell], [2,680,759], [826,693],
+    [B], [B cell], [553,668], [95,993],
+    [Plasma], [plasma cell], [118,239], [69,109],
+    [Macrophage/monocyte], [macrophage, monocyte], [489,695], [229,325],
+    [Mast], [mast cell], [75,106], [8,018],
+    table.hline(),
+    [*Total*], [], [*4,610,281*], [*2,580,459*],
+  ),
+  caption: [The broad types and their cells in the lung and breast cancer cohorts.],
+) <tab-atlas-types>
+#set par(justify: true)
+
+*Fine types.* 23 finer types are used only to drop exclusive pairs that some real cell type co-expresses (@sec-coexpr).
+- 8 lie outside the broad types: plasmacytoid dendritic cell, dendritic cell, neutrophil, innate lymphoid cell, myofibroblast, perivascular cell, adipocyte, basal cell.
+- 15 are part of a broad type: NK cell, CD8 T cell, T follicular helper cell, regulatory T cell, germinal centre B cell, plasmablast, monocyte, lymphatic endothelial cell, pericyte, smooth muscle cell, alveolar type 1 cell, alveolar type 2 cell, ciliated cell, myoepithelial cell, neoplastic cell.
+

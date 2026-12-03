@@ -13,6 +13,14 @@ Furthermore, @sec-old-tests maps each of the blog's tests to its replacement her
 
 == The reference: Talk2Data atlas <sec-atlas>
 
+Talk2Data single-cell atlas contains about 299 million cells from published single-cell studies. For each gene and cell type, the atlas provides the share of the type's cells that have the gene (a.k.a. coverage), and its mean expression. With this, we can query which genes mark a type and which genes a type does not express (details in @app-atlas), and design the tests around it.
+
+The atlas is a fair judge for two reasons:
++ It is completely independent of our test subjects and data,
++ and its cells were dissociated before sequencing, so their transcripts cannot have leaked in from a neighbouring cell through segmentation.
+
+Nevertheless, it is still a reference, not groundtruth. It comes from other samples and technologies, and dissociated cells carry some ambient RNA and doublets. The tests are built to tolerate this (@sec-coexpr).
+
 == Main test: gene expression <sec-coexpr>
 
 == Example downstream test: cell type prediction <sec-celltype>
