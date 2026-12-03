@@ -7,7 +7,6 @@
 
 #link("https://bioturing.com/blog/sesame-peanuts-a-transcript-to-cell-assignment-method-for-overlapping-cells/", "The blog") proposed four tests, but each has a limitation: it either does not scale to multiple datasets or unfairly favours sesame-peanuts. The blog's order is also backwards: cell-type prediction is downstream of gene expression, so it should come after. @tab-old-tests lists the four tests in the blog's order, each with its replacement.
 
-#set par(justify: false)
 #figure(
   table(
     columns: (0.9fr, 1.6fr, 2.2fr, 1.3fr),
@@ -36,7 +35,6 @@
   ),
   caption: [The blog's four tests and their replacements.]
 ) <tab-old-tests>
-#set par(justify: true)
 
 Gene stripping no longer needs its own test, because the gene expression test now also scores whether a cell keeps its own transcripts (@sec-coexpr).
 
@@ -52,7 +50,6 @@ The reference is Talk2Data's single-cell atlas (v6): 298,675,113 cells summed in
 
 *Broad types.* Each is a set of Cell Ontology terms with their descendants (@tab-atlas-types). Tumour and normal epithelial cells form one type, because studies do not separate them consistently.
 
-#set par(justify: false)
 #figure(
   table(
     columns: (auto, auto, auto, auto),
@@ -72,7 +69,6 @@ The reference is Talk2Data's single-cell atlas (v6): 298,675,113 cells summed in
   ),
   caption: [The broad types and their cells in the lung and breast cancer cohorts.],
 ) <tab-atlas-types>
-#set par(justify: true)
 
 *Fine types.* 23 finer types are used only to drop exclusive pairs that some real cell type co-expresses (@sec-coexpr).
 - 8 lie outside the broad types: plasmacytoid dendritic cell, dendritic cell, neutrophil, innate lymphoid cell, myofibroblast, perivascular cell, adipocyte, basal cell.

@@ -17,7 +17,6 @@ With this, we hope not just to benchmark sesame-peanuts, but also to contribute 
 
 Each dataset comes with a list of $(x, y, "gene")$ transcripts and the vendor's full-cell segmentation (@tab-datasets).
 
-#set par(justify: false)
 #figure(
   table(
     columns: (auto, auto, auto, auto, auto),
@@ -30,7 +29,6 @@ Each dataset comes with a list of $(x, y, "gene")$ transcripts and the vendor's 
   ),
   caption: [The datasets. Gene counts exclude control probes; cell counts include only cells passing a basic quality filter ($>=10$ transcripts and $>=10$ genes).],
 ) <tab-datasets>
-#set par(justify: true)
 
 The Xenium lung dataset is the one used in the blog, and is included here for comparison. Sesame-peanuts has had one major update since then, so its numbers differ slightly from the blog's.
 

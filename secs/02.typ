@@ -124,7 +124,6 @@ Getting to know the cell-type proportions and the marker genes is a good quick l
 
 Same as selecting markers for co-expression test, but with these filter:
 
-#set par(justify: false)
 #figure(
   table(
     columns: (1.5fr, 1fr),
@@ -146,11 +145,9 @@ Same as selecting markers for co-expression test, but with these filter:
   ),
   caption: "condition for choosing macrophage negative markers"
 )
-#set par(justify: true)
 
 The 3% silence cut is strict: some obvious non-macrophage genes miss it because atlas macrophages show them in a few percent of cells, probably from doublets, ambient RNA or engulfed material in the source studies. These genes are then simply not scored, neither as negatives nor as anything else. Examples on the Xenium lung panel:
 
-#set par(justify: false)
 #figure(
   table(
     columns: (1fr, 1fr, 1fr, 1fr, 1fr),
@@ -193,10 +190,8 @@ The 3% silence cut is strict: some obvious non-macrophage genes miss it because 
   ),
   caption: "weird exceptions in xenium lung, but raising the bar is too risky so i leave them as-is",
 )
-#set par(justify: true)
 
 
-#set par(justify: false)
 #figure(
   table(
     columns: (0.5fr, 1fr, 1fr, 1fr),
@@ -290,7 +285,6 @@ The 3% silence cut is strict: some obvious non-macrophage genes miss it because 
   ),
   caption: "chosen macrophage negatives",
 )
-#set par(justify: true)
 */
 
 #pagebreak()

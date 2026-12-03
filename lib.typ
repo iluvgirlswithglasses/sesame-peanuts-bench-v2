@@ -135,7 +135,6 @@
   set std.bibliography(style: "springer-mathphys", title: [References])
 
   set figure(gap: 17pt)
-  show figure.where(kind: table): set block(breakable: true)
   show figure: set block(above: 12.5pt, below: 15pt)
   show figure: it => {
     // Customize the figure's caption.
@@ -181,6 +180,10 @@
 
   // Configure paragraph properties.
   set par(spacing: 0.58em, first-line-indent: 1.2em, justify: true, leading: 0.58em)
+
+  // Configure tables.
+  show table: set par(justify: false)
+  show figure.where(kind: table): set block(breakable: true)
 
   // Display the article's contents.
   v(29pt, weak: true)
