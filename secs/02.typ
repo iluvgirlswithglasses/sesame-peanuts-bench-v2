@@ -6,7 +6,7 @@
 == Overview <sec-tests-design>
 
 Our tests have two levels:
-+ *Gene expression*, the main test: checks whether each cell in the produced matrix expresses genes the way a real cell would. This check catches the errors introduced by transcript misassignment, because assigning a neighbour's transcripts to a cell creates gene combinations no real cell has (e.g. a T-cell marker alongside an epithelial one), while over-aggressive denoising strips out genes that normally appear together. The Talk2Data atlas tells us which combinations are real (@sec-atlas).
++ *Gene expression*, the main test: checks whether each cell in the produced matrix expresses genes the way a real cell would. This check catches the errors introduced by transcript misassignment, because assigning a neighbour's transcripts to a cell creates gene combinations no real cell has (e.g. a T-cell marker alongside an epithelial one), while over-aggressive denoising strips out genes that normally appear together. The Talk2Data atlas tells us which combinations are real.
 + *Downstream analyses*, which show what that expression gains (or costs) in practice. Whether those gains matter depends on our user's own experience with it, so here we give examples rather than a verdict. We demonstrate cell-type prediction and differential expression, each done with and without sesame-peanuts.
 
 Furthermore, @sec-old-tests maps each of the blog's tests to its replacement here and explains why.
@@ -19,7 +19,7 @@ The atlas is a fair judge for two reasons:
 + It is completely independent of our test subjects and data,
 + and its cells were dissociated before sequencing, so their transcripts cannot have leaked in from a neighbouring cell through segmentation.
 
-Nevertheless, it is still a reference, not groundtruth. It comes from other samples and technologies, and dissociated cells carry some ambient RNA and doublets. The tests are built to tolerate this (@sec-coexpr).
+Nevertheless, it is still a reference, not groundtruth. It comes from other samples and technologies, and dissociated cells carry some ambient RNA and doublets. The tests are built to tolerate this.
 
 == Main test: gene expression <sec-coexpr>
 
