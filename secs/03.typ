@@ -52,7 +52,7 @@ Remarks:
     image("../imgs/type-pred/merscope-lung-dotplot.png"),
     image("../imgs/de-macrophage/merscope-lung.png"),
   ),
-  caption: "MERSCOPE VizGen FFPE Lung 1",
+  caption: "Vizgen MERSCOPE Human Lung Cancer, Patient 1",
 )
 
 #figure(
@@ -62,7 +62,7 @@ Remarks:
     image("../imgs/type-pred/cosmx-lung-dotplot.png"),
     image("../imgs/de-macrophage/cosmx-lung.png"),
   ),
-  caption: "CosMx Lung 9 Rep 1",
+  caption: "NanoString CosMx NSCLC, Lung9_Rep1",
 )
 
 #pagebreak()

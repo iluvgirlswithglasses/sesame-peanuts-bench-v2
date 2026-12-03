@@ -3,6 +3,13 @@
 
 = Benchmark design
 
+== Uhhh name this please <sec-old-tests>
+
+
+
+
+
+
 #link("https://bioturing.com/blog/sesame-peanuts-a-transcript-to-cell-assignment-method-for-overlapping-cells/", "The blog") proposed four tests, but they all come with limitations that either does not scale to multiple datasets, or favours sesame-peanuts unfairly:
 
 #figure(
