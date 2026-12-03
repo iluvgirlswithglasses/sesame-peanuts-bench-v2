@@ -38,9 +38,5 @@ For each dataset, we compare two CELL#sym.times;GENE matrices built from the sam
 - *original* (the standard pipeline): each transcript is counted in the cell polygon that contains it.
 - *sesame-peanuts*: transcripts are assigned to cells using our proposed method.
 
-== Key findings
-
-TODO.
-
 #pagebreak()
 
