@@ -1,4 +1,4 @@
-#import "./lib.typ": ams-article, theorem, proof
+#import "./lib.typ": ams-article, theorem, proof, appendix
 
 #show: ams-article.with(
   title: [Sesame-peanuts benchmark],
@@ -30,5 +30,6 @@
 #include "./secs/01.typ"
 #include "./secs/02.typ"
 #include "./secs/03.typ"
+#show: appendix
 #include "./secs/04.typ"
 

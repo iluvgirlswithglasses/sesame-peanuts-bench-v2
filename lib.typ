@@ -193,6 +193,14 @@
   bibliography
 }
 
+// Switches headings to letter numbering (A, A.1, ...) and makes references
+// to them read "Appendix A.2". Use as `#show: appendix` before the appendix.
+#let appendix(body) = {
+  set heading(numbering: "A.1.a.", supplement: [Appendix])
+  counter(heading).update(0)
+  body
+}
+
 // The ASM template also provides a theorem function.
 #let theorem(body, numbered: true) = figure(
   body,
