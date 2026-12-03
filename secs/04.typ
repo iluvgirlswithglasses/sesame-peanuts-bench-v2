@@ -76,3 +76,33 @@ The reference is Talk2Data's single-cell atlas (v6): 298,675,113 cells summed in
 
 == Co-expression pairs <app-coexpr>
 
+== UMAPs <app-umap>
+
+A UMAP is a visual way to check how discriminative cell types are and how much transcripts leak between cells. We ran the original and the sesame-peanuts matrices of the 10x Xenium Human Lung Cancer dataset through BioTuring's SpatialX, using its standard pipeline (scVI, then UMAP). Each matrix was annotated on its own, as in @sec-celltype, and each UMAP is coloured by its own matrix's cell types (@fig-umap).
+
+#figure(
+  grid(
+    columns: (1fr, 3.0fr),
+    align: horizon,
+    stack(
+      spacing: 4pt,
+      image("../imgs/umap/umap-label.png", width: 132%),
+      txt_smol[(a) Cell types],
+    ),
+    grid(
+      columns: (1fr, 1.1fr),
+      align: horizon,
+      gutter: 4pt,
+      image("../imgs/umap/umap-original-1.png", width: 120%),
+      image("../imgs/umap/umap-sesame-1.png", width: 125%),
+      txt_smol[(b) original],
+      txt_smol[(c) sesame-peanuts],
+      image("../imgs/umap/umap-original-2.png", width: 120%),
+      image("../imgs/umap/umap-sesame-2.png", width: 125%),
+      txt_smol[(d) original, marker co-expression],
+      txt_smol[(e) sesame-peanuts, marker co-expression],
+    ),
+  ),
+  caption: [UMAPs of the original and sesame-peanuts matrices, coloured by cell type (a--c) and by co-expression of three T-cell markers CD3D, CD3E, TRAC (d--e). With sesame-peanuts, T-cell markers are more concentrated in the T-cell clusters.],
+) <fig-umap>
+

@@ -46,7 +46,7 @@ The following muted text states the history behind this test. It is not imperati
 
   *Stripping.* This one is mostly measured indirectly, through the share of transcripts that get assigned. But a high share doesn't tell you whether the right transcripts stayed in each cell.
 
-  *Our proposal.* The exclusive-pair rate is Hartman's MECR @hartman2024. What we change is where the pairs come from: an atlas that is independent from the methods and the test data. It still catches the same thing the others do (a high exclusive rate means high spurious co-expression in Proseg and low purity in SegBench), but it also scores stripping through the same-type pairs. And it needs no clustering or cell typing, so a bad score can't be blamed on annotation.
+  *Our proposal.* The exclusive-pair rate is Hartman's MECR @hartman2024. What we change is where the pairs come from: an atlas that is independent from the methods and the test data. It still catches the same thing the others do (a high exclusive rate means high spurious co-expression in Proseg, and low purity in SegBench), but it also scores stripping through the same-type pairs. And it needs no clustering or cell typing, so a bad score can't be blamed on annotation. On a UMAP, a high exclusive rate shows up as markers spread across clusters of other types (@app-umap).
 
   *Our limitation.* The test is only as good as the atlas. If the atlas misses a cell type, mislabels a marker, or never saw a cell state that's in our tissue, that pair gets scored wrong for every method.
 ]
