@@ -23,6 +23,34 @@ Nevertheless, it is still a reference, not groundtruth. It comes from other samp
 
 == Main test: gene expression <sec-coexpr>
 
+A good matrix gives each cell all of its own transcripts and none of its neighbours'. Both halves of that can be checked with pairs of genes.
+
+$
+"rate"("pair") = ("number of cells with both genes") / ("number of cells with either gene")
+$
+
+There are two kinds of pairs:
+- *Exclusive pairs: lower is better.* Two genes that are never expressed together in one real cell, e.g. EPCAM (epithelial cells) and CD3E (T cells). A cell that has both has taken transcripts from a neighbour. The mean rate over these pairs is the mutually exclusive co-expression rate of #text(fill: rgb("#0000FF"), cite(<hartman2024>, form: "prose")).
+- *Same-type pairs: higher is better.* Two markers of the same cell type, e.g. CD3D and CD3E, which real cells of that type usually have together. A cell that misses one of them has lost its own transcripts.
+
+A method should simultaneously lower the exclusive rate and raise the same-type rate. The pairs are chosen from Talk2Data atlas, and the selection process is detailed in @app-coexpr.
+
+However, both rates also depend on depth, because the more transcripts a cell has, the more likely it is to contain both genes of a pair by chance. Scoring raw counts would therefore be unfair to methods that assign more transcripts, because a single stray transcript in a cell of hundreds barely shifts its expression profile and does no harm to downstream analyses, yet the exclusive rate penalises it in full. To remove this effect, we downsample each cell in both matrices (before and after sesame-peanuts) to the smaller of its two transcript counts, so that both versions of the cell have the same depth.
+
+The following muted text states the history behind this test. It is not imperative to the overall narration, so it can be skipped.
+
+#txt_mute[
+  *Why must we propose this test?* We wanted a metric that checks two things about an expression matrix: that no cell takes its neighbours' transcripts (leakage, which lowers precision), and that no cell loses its own (stripping, which lowers recall). Most existing benchmarks only look at the first, and even there, the way they measure it has some limitations.
+
+  *Leakage.* To spot leakage, you need to know which genes a cell shouldn't have. Popular benchmarks like SegBench @segbench2026 and BIDCell @bidcell2024 get this from cell types predicted on each method's own output, which is a bit circular because a matrix that sharpens its own clusters looks cleaner by construction. Proseg @proseg2025 instead calls a gene pair "spurious" when its co-expression jumps at least 1.5-fold from nuclear segmentation to a loose nuclear expansion, and a macrophage DE call "spurious" when tumour cells express more of that gene. The limitation is that real biology can produce both patterns too (a gene sitting in the cytoplasm, or macrophages near a tumour genuinely up-regulating it), so throwing away real expression can get rewarded.
+
+  *Stripping.* This one is mostly measured indirectly, through the share of transcripts that get assigned. But a high share doesn't tell you whether the right transcripts stayed in each cell.
+
+  *Our proposal.* The exclusive-pair rate is Hartman's MECR @hartman2024. What we change is where the pairs come from: an atlas that is independent from the methods and the test data. It still catches the same thing the others do (a high exclusive rate means high spurious co-expression in Proseg and low purity in SegBench), but it also scores stripping through the same-type pairs. And it needs no clustering or cell typing, so a bad score can't be blamed on annotation.
+
+  *Our limitation.* The test is only as good as the atlas. If the atlas misses a cell type, mislabels a marker, or never saw a cell state that's in our tissue, that pair gets scored wrong for every method.
+]
+
 == Example downstream test: cell type prediction <sec-celltype>
 
 == Example downstream test: differential expression <sec-de>
@@ -76,7 +104,7 @@ If a method only lowers exclusive pairs because it loses markers, the same-type 
 
 For each pair and each matrix, the rate is the number of cells with both genes divided by the number with either.
 
-Also, if there's a stray transcript of a spurious gene get lost in a cell with 100+ transcripts, it will just be noise and won't affect downstream analyses. If we compute the rate with raw counts, then we're counting this meaningless noise. So as to avoid that, all cells are re-sampled to 50 transcripts.
+Also, if there's a stray transcript of a spurious gene get lost in a cell with 100+ transcripts, it will just be noise and won't affect downstream analyses. If we compute the rate with raw counts, then we're counting this meaningless noise. So as to avoid that, all cells are re-sampled to 50 transcripts, following Proseg @proseg2025.
 
 == Cell-type prediction test
 
