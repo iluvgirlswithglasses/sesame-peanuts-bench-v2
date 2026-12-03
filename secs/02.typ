@@ -3,39 +3,23 @@
 
 = Benchmark design
 
-== Uhhh name this please <sec-old-tests>
+== Overview <sec-tests-design>
 
+Our tests have two levels:
++ *Gene expression*, the main test: checks whether each cell in the produced matrix expresses genes the way a real cell would. This check catches the errors introduced by transcript misassignment, because assigning a neighbour's transcripts to a cell creates gene combinations no real cell has (e.g. a T-cell marker alongside an epithelial one), while over-aggressive denoising strips out genes that normally appear together. The Talk2Data atlas tells us which combinations are real (@sec-atlas).
++ *Downstream analyses*, which show what that expression gains (or costs) in practice. Whether those gains matter depends on our user's own experience with it, so here we give examples rather than a verdict. We demonstrate cell-type prediction and differential expression, each done with and without sesame-peanuts.
 
+Furthermore, @sec-old-tests maps each of the blog's tests to its replacement here and explains why.
 
+== The reference: Talk2Data atlas <sec-atlas>
 
+== Main test: gene expression <sec-coexpr>
 
+== Example downstream test: cell type prediction <sec-celltype>
 
-#link("https://bioturing.com/blog/sesame-peanuts-a-transcript-to-cell-assignment-method-for-overlapping-cells/", "The blog") proposed four tests, but they all come with limitations that either does not scale to multiple datasets, or favours sesame-peanuts unfairly:
+== Example downstream test: differential expression <sec-de>
 
-#figure(
-  table(
-    columns: (1fr, 2fr, 2fr),
-    align: left+horizon,
-    table.header([*Test*], [*Goal*], [*Limitations*]),
-
-    [Cell-type prediction.],
-    [Check whether specific marker genes are expressed strictly within their cell type (e.g. CD3D expresses only in T-cells). The rationale is that cleaner signal leads to cleaner prediction.],
-    [The check is done visually, either by interacting with t-SNE/UMAP or by zooming in into individual cells. This does not scale.],
-
-    [Gene expression.],
-    [Check the purity of cell expression. For instance: tumour markers (MALL, EPCAM, CAPN8,...) should be nearly absent from macrophages.],
-    [The method which the blog measures purity with relies on cell-type prediction, which is the result of gene expression itself and thus has high confirmation bias.],
-
-    [False discoveries.],
-    [An example reward for having a clean expression matrix in downstream analyses.],
-    [The definition for flagging false discoveries---which was taken from ProSeg---is not biologically-grounded: it calls a macrophage up-regulation "spurious" whenever tumour cells make more of the gene, yet a macrophage near a tumour can genuinely up-regulate such a gene.],
-
-    [Gene stripping.],
-    [Measure the trade-off of tests \#2 and \#3: if the method is removing leaked transcripts from a cell, would it remove genuine transcripts by accident?],
-    [The test is synthetic.],
-  )
-)
-
+/*
 Thus, we propose adjustments to the metrics, that achieve the same goals while being more robust. The test now would have two layers:
 + Gene expression: measure the correctness of gene expression without relying on cell-type prediction, using Talk2Data's single cell data as reference groudtruth.
 + Downstream analyses, which are example rewards or trade-offs:
@@ -299,6 +283,7 @@ The 3% silence cut is strict: some obvious non-macrophage genes miss it because 
   caption: "chosen macrophage negatives",
 )
 #set par(justify: true)
+*/
 
 #pagebreak()
 
