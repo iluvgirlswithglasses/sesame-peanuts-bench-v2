@@ -82,6 +82,50 @@ The reference is Talk2Data's single-cell atlas (v6): 298,675,113 cells summed in
 
 *Same-type pairs.* Every two markers of the same broad type, with no further filter.
 
+== Cell-type prediction process <app-celltype>
+
+The following cell-type prediction process can be done by asking Sonya to do it on SpatialX. We only document it here for reproducibility.
+
+*Reference types.* All the atlas's cells of the organ---tumour and healthy---are grouped into fine types. Each cell takes the first type in the list below whose Cell Ontology terms (with their descendants) match it:
+- *Lung (21):* neoplastic cell, alveolar type 1 cell, alveolar type 2 cell, ciliated cell, airway basal cell, club/secretory cell, mesothelial cell;
+- *Breast (19):* neoplastic cell, luminal hormone-sensing cell, luminal secretory cell, basal/myoepithelial cell, adipocyte;
+- *both:* mast cell, plasma cell, B cell, NK cell, T cell, neutrophil, dendritic cell, monocyte, macrophage, lymphatic endothelial cell, endothelial cell, pericyte, smooth muscle cell, fibroblast.
+For each type $t$ and panel gene $g$, the atlas gives the mean log-normalised expression $mu_(g, t)$ (normalised to 10,000) and the coverage $pi_(g, t)$.
+
+*Specificity.* Among the $K$ types, how much higher a type's mean is than the others':
+$ z_(g, t) = (mu_(g, t) - overline(mu)_g) / max(sigma_g, 0.1), quad quad overline(mu)_g = 1 / K sum_(t') mu_(g, t'), quad quad sigma_g = op("sd")_(t') mu_(g, t') $
+$ s_(g, t) = cases(
+  max(0, z_(g, t)) & "if" pi_(g, t) >= 0.10,
+  0 & "otherwise"
+) $
+
+*Cluster markers.* Each matrix is clustered with SpatialX's default pipeline: scVI then Louvain clustering (resolution 1). The markers $M_c$ of a cluster $c$ come from SpatialX's marker-gene analysis: a t-test on log-normalised expression, against all other cells, on genes with $>=10%$ coverage. We keep the genes with FDR $< 0.05$ and $log_2 "FC" > 0.5$, at most the top 30, each weighted by
+$ w_g = min(log_2 "FC"_(g, c), 3). $
+
+*Score and label.* The score of type $t$ for cluster $c$ is the weighted mean specificity of the cluster's markers:
+$ S(c, t) = (sum_(g in M_c) w_g thin s_(g, t)) / (sum_(g in M_c) w_g) $
+
+The cluster takes the best type, unless its score is below 0.5 or fewer than 3 of its markers have $s_(g, t) >= 1$: then it is Unassigned. The confidence comes from the margin to the second-best type,
+$ m_c = (S_1 - S_2) / S_1 $
+
+*Why not MetaReference.* The blog annotated cells with MetaReference, but we found it unreliable on many datasets. On the MERSCOPE dataset, for example, it labels 142,130 cells---almost half of them---as T cells, across most of the UMAP (@fig-metaref a). Yet the T-cell markers CD3D, CD3E, CD3G and TRAC are co-expressed in only one small cluster (@fig-metaref b). The labels come from cluster markers that do not fit them (@fig-metaref c). We suspect its reference studies are too few, or too impure, to give reliable markers for every cell type.
+
+#figure(
+  grid(
+    columns: (1fr, 1fr),
+    align: center + horizon,
+    column-gutter: 6pt,
+    row-gutter: 4pt,
+    image("../imgs/meta-reference/umap.png"),
+    image("../imgs/meta-reference/co-expr.png"),
+    txt_smol[(a) MetaReference's cell types],
+    txt_smol[(b) co-expression of CD3D, CD3E, CD3G, TRAC],
+    grid.cell(colspan: 2, image("../imgs/meta-reference/markers.png")),
+    grid.cell(colspan: 2, txt_smol[(c) MetaReference's prediction for Louvain cluster 15, and the cluster's markers]),
+  ),
+  caption: [MetaReference on the MERSCOPE dataset. T cells are predicted far beyond the cluster that expresses T-cell markers (a, b), because clusters are labelled from markers that do not belong to the predicted type (c).],
+) <fig-metaref>
+
 == UMAPs <app-umap>
 
 A UMAP is a visual way to check how discriminative cell types are and how much transcripts leak between cells. We ran the original and the sesame-peanuts matrices of the 10x Xenium Human Lung Cancer dataset through BioTuring's SpatialX, using its standard pipeline (scVI, then UMAP). Each matrix was annotated on its own, as in @sec-celltype, and each UMAP is coloured by its own matrix's cell types (@fig-umap).

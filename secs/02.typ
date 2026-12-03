@@ -35,7 +35,7 @@ There are two kinds of pairs:
 
 A method should simultaneously lower the exclusive rate and raise the same-type rate. The pairs are chosen from Talk2Data atlas, and the selection process is detailed in @app-coexpr.
 
-However, both rates also depend on depth, because the more transcripts a cell has, the more likely it is to contain both genes of a pair by chance. Scoring raw counts would therefore be unfair to methods that assign more transcripts, because a single stray transcript in a cell of hundreds barely shifts its expression profile and does no harm to downstream analyses, yet the exclusive rate penalises it in full. To remove this effect, we downsample each cell in both matrices (before and after sesame-peanuts) to the smaller of its two transcript counts, so that both versions of the cell have the same depth.
+However, both rates also depend on depth, because the more transcripts a cell has, the more likely it is to contain both genes of a pair by chance. Scoring raw counts would therefore be unfair to methods that assign more transcripts, because a single stray transcript in a cell of hundreds barely shifts its expression profile and does no harm to downstream analyses, yet the exclusive rate penalises it in full. To remove this effect, we downsample each cell in both matrices (original and sesame-peanuts) to the smaller of its two transcript counts, so that both versions of the cell have the same depth.
 
 The following muted text states the history behind this test. It is not imperative to the overall narration, so it can be skipped.
 
@@ -52,6 +52,12 @@ The following muted text states the history behind this test. It is not imperati
 ]
 
 == Example downstream test: cell type prediction <sec-celltype>
+
+The first example downstream task is cell-type prediction. As per SpatialX standard, each matrix is firstly clustered, and every cluster is labelled with a cell type based on their marker genes. The detailed process is documented in @app-celltype.
+
+To judge the reliability of cell type prediction result on each matrix, we can use dot plot. For each matrix, we make a dot plot that has one row per predicted cell type, and the columns show a fixed set of 3 most specific genes per type (taken from the atlas). A reliable prediction lights up on its own specific genes, and wrong one lights up elsewhere; consequently the epithelial genes under "macrophage cell" would stand out at a glance.
+
+*Caveat.* Following SpatialX standard means each cell gets labelled after their unsupervised Louvain cluster, which is made after scVI embedding. This add two layers of uncertainty. However, so as to match our users' experience, the example will still go with this.
 
 == Example downstream test: differential expression <sec-de>
 
