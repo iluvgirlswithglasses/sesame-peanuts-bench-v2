@@ -26,6 +26,7 @@
   indent: auto,
   depth: 2,
 )
+#v(3em)
 
 #include "./secs/01.typ"
 #include "./secs/02.typ"

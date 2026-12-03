@@ -271,3 +271,5 @@ A UMAP is a visual way to check how discriminative cell types are and how much t
   caption: [UMAPs of the original and sesame-peanuts matrices, coloured by cell type (a--c) and by co-expression of three T-cell markers CD3D, CD3E, TRAC (d--e). With sesame-peanuts, T-cell markers are more concentrated in the T-cell clusters.],
 ) <fig-umap>
 
+#pagebreak()
+
