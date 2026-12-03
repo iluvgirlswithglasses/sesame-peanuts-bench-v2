@@ -76,6 +76,12 @@ The reference is Talk2Data's single-cell atlas (v6): 298,675,113 cells summed in
 
 == Co-expression pairs <app-coexpr>
 
+*Markers.* A gene marks a broad type when its coverage is $>=25%$ there and is $<=10%$ in all other types. Of these genes, the 5 with the largest gap (the coverage in the type, minus the highest coverage in another type) are kept, so as to prevent a single type making most of the pairs.
+
+*Exclusive pairs.* Every two markers of different broad types make a pair. A pair is dropped if any fine type expresses both of its genes, i.e. each gene's coverage in the fine type is $>10%$ and is $>=1 slash 3$ of its coverage in the broad type it marks. The $1 slash 3$ ratio stops ambient RNA and doublets from dropping good pairs.
+
+*Same-type pairs.* Every two markers of the same broad type, with no further filter.
+
 == UMAPs <app-umap>
 
 A UMAP is a visual way to check how discriminative cell types are and how much transcripts leak between cells. We ran the original and the sesame-peanuts matrices of the 10x Xenium Human Lung Cancer dataset through BioTuring's SpatialX, using its standard pipeline (scVI, then UMAP). Each matrix was annotated on its own, as in @sec-celltype, and each UMAP is coloured by its own matrix's cell types (@fig-umap).
