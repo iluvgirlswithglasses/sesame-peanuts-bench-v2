@@ -126,6 +126,121 @@ $ m_c = (S_1 - S_2) / S_1 $
   caption: [MetaReference on the MERSCOPE dataset. T cells are predicted far beyond the cluster that expresses T-cell markers (a, b), because clusters are labelled from markers that do not belong to the predicted type (c).],
 ) <fig-metaref>
 
+== Macrophage negatives <app-macrophage-negatives>
+
+@tab-macrophage-negatives lists each panel's negatives for the DE test (@sec-de), grouped by the atlas type that expresses each gene most. @tab-negative-misses lists clearly non-macrophage genes that miss the 3% cut. We leave them unscored rather than loosen the cut, which could admit genes that macrophages do express.
+
+#{
+  show table.cell: set text(size: 8pt)
+  [#figure(
+    table(
+      columns: (0.6fr, 1fr, 1.2fr, 1fr),
+      inset: 4pt,
+      align: horizon+left,
+      table.header(
+        [*Source type*],
+        [*Xenium lung (90)*],
+        [*CosMx lung (95)*],
+        [*MERSCOPE lung (68)*],
+      ),
+
+      [airway basal cell],
+      [CLCA2, COL17A1, EGFR, FHL2, GPC1, GPX2, TNC],
+      [COL17A1, EGFR, FGFR3, FZD6, IGFBP3, IGFBP6, ITGA2, ITGB4, KRT14, KRT15, KRT17, KRT6A],
+      [EGFR, FGFR3, LAMC2, TNC, TP63],
+
+      [alveolar type 1 cell],
+      [RTKN2],
+      [COL12A1],
+      [],
+
+      [alveolar type 2 cell],
+      [ARFGEF3, CAPN8, DMBT1, NTN4],
+      [ADGRV1, DMBT1, EFNA1, WIF1],
+      [LRP6, ROS1],
+
+      [ciliated cell],
+      [C20orf85, C6orf118, CCDC39, CCDC78, CFAP276, CFAP53, CLIC6, CYP4B1, FOXA1, FOXJ1, SCGB2A1, SNTN, SOX2, TSPAN19],
+      [CCL15, DDR1, IGFBP5, IL20RA, PSCA, SAA2, SOX2, TNFRSF19],
+      [MUC4, SOX2],
+
+      [club/secretory cell],
+      [CFB, CFTR, CXCL6, CYP2F1, EHF, ERBB2, KLK11, SERPINB3],
+      [CX3CL1, CXCL6, ERBB2, ERBB3, FGFR2, LTF],
+      [CX3CL1, ERBB2, ERBB3, FGFR2, LRP5],
+
+      [mesothelial cell],
+      [ALDH1A3, BAMBI, GPC3, MEDAG, MEST, OGN, PDPN, PRG4, UPK3B],
+      [ADGRA3, COL8A1, EFNA5, OSMR, PTGIS, RARRES2, ROR1],
+      [AMOTL2, PDPN, PLA2G2A, PLOD2, ROR1, SMOC2],
+
+      [fibroblast],
+      [C7, COL5A2, FBLN1, FBN1, LTBP2, PCOLCE, PDGFRA, SFRP2, SRPX, THBS2, THY1],
+      [CDH11, COL16A1, COL1A1, COL1A2, COL3A1, COL5A1, COL5A2, COL6A3, CXCL12, DDR2, FGF2, LUM, MEG3, MXRA8, PDGFRA, SNAI2, THBS2],
+      [CD248, COL1A1, COL5A1, COL6A3, CXCL12, FAP, FBLN1, FGF2, LOX, PDGFRA, SFRP2, SNAI2],
+
+      [smooth muscle cell],
+      [ACTG2, ADAMTS1, CNN1, DES, MYH11, MYLK, TBX3],
+      [ACTG2, ANGPT1, BGN, COL14A1, COL27A1, FOXF1, MYH11],
+      [ANGPT1, DES, ELN, IRS1, MYH11, TBX3],
+
+      [pericyte],
+      [HIGD1B, KCNK3, PDGFRB, PTN],
+      [COL4A1, COL4A2, NOTCH3, PDGFRB, RGS5],
+      [ADAMTS4, COL4A1, NDUFA4L2, PDGFRB],
+
+      [endothelial cell],
+      [ACKR1, ADGRL4, BTNL9, CD34, CLEC14A, MMRN2, SOX18, TMEM100, VWF],
+      [ACKR1, ADGRL4, CD34, CDH5, CLEC14A, EFNB2, ESAM, IL33, LIFR, TEK, VWF],
+      [CDH5, CLEC14A, MMRN2, PREX2, TEK, VWF],
+
+      [lymphatic endothelial cell],
+      [ERG, MMRN1, PROX1, RAMP2, TM4SF18],
+      [CCL21, EPHB4, ITGA9, KDR, RAMP2, TIE1, TSHZ2],
+      [CLDN5, EPHB4, FLT4, KDR, MMRN1, PROX1, TGFBR3],
+
+      [B cell],
+      [CD19, TNFRSF13B],
+      [CD19, CXCR5, TNFRSF13B, VPREB3],
+      [BLK, CD19, CXCR5, TNFRSF13B, TNFRSF13C],
+
+      [plasma cell],
+      [TNFRSF17],
+      [TNFRSF17],
+      [FCRL5, POU2AF1, TNFRSF17],
+
+      [T cell],
+      [],
+      [],
+      [TRAT1],
+
+      [NK cell],
+      [FGFBP2, KLRC1],
+      [TBX21],
+      [FGFBP2, KLRC1, TBX21],
+
+      [mast cell],
+      [CPA3, CTSG, GATA2, IL1RL1, LIF, MS4A2],
+      [CPA3, CTSG, IL1RL1, LIF],
+      [CTSG],
+    ),
+    caption: [Macrophage negatives per panel, by the atlas type that expresses them most.],
+  ) <tab-macrophage-negatives>]
+  [#figure(
+  table(
+    columns: (auto, auto, auto, auto, auto),
+    align: (left, left, right, right, right),
+    table.header([*Gene*], [*Highest in*], [*Coverage there*], [*Coverage in macrophage lineage*], [*Mean ratio*]),
+    [EPCAM], [ciliated cell], [75%], [4.2%], [18.7#sym.times],
+    [KRT7], [club/secretory cell], [82%], [6.3%], [18.0#sym.times],
+    [MALL], [alveolar type 2 cell], [58%], [3.2%], [18.8#sym.times],
+    [MS4A1], [B cell], [87%], [5.2%], [27.5#sym.times],
+    [CD3E], [T cell], [80%], [12.9%], [11.3#sym.times],
+  ),
+  caption: [Clearly non-macrophage genes on the Xenium Lung panel that miss the 3% cut, and so are not scored.],
+) <tab-negative-misses>]
+}
+
 == UMAPs <app-umap>
 
 A UMAP is a visual way to check how discriminative cell types are and how much transcripts leak between cells. We ran the original and the sesame-peanuts matrices of the 10x Xenium Human Lung Cancer dataset through BioTuring's SpatialX, using its standard pipeline (scVI, then UMAP). Each matrix was annotated on its own, as in @sec-celltype, and each UMAP is coloured by its own matrix's cell types (@fig-umap).
